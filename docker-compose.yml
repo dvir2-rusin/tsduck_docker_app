@@ -1,0 +1,31 @@
+
+
+services:
+  my-app-ffmpeg:
+    build: .
+    image: my-app-ffmpeg
+    container_name: my-app-ffmpeg
+    network_mode: host
+    stdin_open: true      # allows interactive ffmpeg input
+    tty: true             # keeps container open / view output
+    volumes:
+      - /home/dvir/tsduck_docker_dir/tsduck_docker_app/data:/data
+    #command: >
+          #tsp -I file /data/ArcVideo_clip.ts --infinite -P regulate -O ip 224.1.1.1:12345
+    #entrypoint: ["/bin/bash"]
+
+  cpp_app:
+    build: 
+      context: ./cpp_app
+      dockerfile: Dockerfile
+    image: cpp_app_image
+    container_name: cpp_app_container
+    network_mode: host
+    stdin_open: true
+    tty: true
+    ##volumes:
+     ## - ./cpp_app:/app
+    entrypoint: ["./main"]
+
+
+    
